@@ -3,8 +3,7 @@
     SPDX-License-Identifier: MIT
 #}
 {%- extends config.APP_RDM_RECORD_LANDING_PAGE_TEMPLATE %}
-{%- from "invenio_records_marc21/landing_page/macros/detail.html" import record_detail %}
-{%- set metadata = record_ui["ui"]["metadata"] %}
+{% from "invenio_records_marc21/landing_page/macros/files.html" import marc21_preview_file_box, marc21_file_list_box with context %}
 {%- block head_meta %}
     {# empty block #}
 {%- endblock head_meta %}
@@ -19,11 +18,12 @@
     <div class="ui divider hidden"></div>
     {%- include "invenio_records_marc21/landing_page/helpers/content.html" %}
 {%- endblock record_content %}
-{%- block record_files %}
-    <div class="top-padded"></div>
-    <hr class="thin-line">
-    {%- include "invenio_records_marc21/landing_page/helpers/files.html" %}
-{%- endblock record_files %}
+{%- block record_file_preview -%}
+    {{ marc21_preview_file_box(files_ns.preview_file, record_ui["id"], is_preview, record) }}
+{%- endblock record_file_preview -%}
+{%- block record_file_list -%}
+    {{ marc21_file_list_box(files_ns.files, record_ui["id"], is_preview, include_deleted, record, permissions) }}
+{%- endblock record_file_list -%}
 {%- block record_details %}
     {# empty block #}
 {%- endblock record_details %}
