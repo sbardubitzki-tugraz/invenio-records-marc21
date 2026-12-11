@@ -25,7 +25,16 @@
     {{ marc21_file_list_box(files_ns.files, record_ui["id"], is_preview, include_deleted, record, permissions) }}
 {%- endblock record_file_list -%}
 {%- block record_details %}
-    {# empty block #}
+    <div class="ui grid top aligned">
+        <div class="two column row">
+            <div class="left floated left aligned column">
+                {% include "invenio_records_marc21/landing_page/helpers/details.html" %}
+            </div>
+            <div class="right floated right aligned column">
+                {% include "invenio_records_marc21/landing_page/helpers/export.html" %}
+            </div>
+        </div>
+    </div>
 {%- endblock record_details %}
 {%- block record_footer %}
     {%- include "invenio_records_marc21/landing_page/helpers/footer.html" %}

@@ -3,14 +3,9 @@
   SPDX-License-Identifier: MIT
 #}
 {%- from "invenio_records_marc21/landing_page/macros/detail.html" import show_license, show_youtube, show_terms_of_use, show_included_in, show_coordinates, show_series, show_keywords, show_alternate_title %}
-{%- set doi = record.pids.get('doi', {}).get('identifier') %}
-{% if doi %}
-    <section class="ui segment rdm-sidebar">
-        {%- include "invenio_app_rdm/records/details/doi.html" %}
-    </section>
-{% endif %}
-<section class="ui segment rdm-sidebar">
-    <h2 class="ui small header">{{ _('Additional Bibliographic Data') }}</h2>
+<h2 class="ui medium top attached header mt-0">{{ _("Additional Bibliographic Data") }}</h2>
+<div id="export-record"
+     class="ui segment bottom attached exports rdm-sidebar">
     <div class="ui accordion rel-mt-1 left">
         <div class="title trigger" tabindex="0">
             <i class="caret right icon" aria-hidden="true"></i>
@@ -30,4 +25,4 @@
             </div>
         </div>
     </div>
-</section>
+</div>
